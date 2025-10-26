@@ -1,0 +1,46 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+const float PI = 3.1416; 
+
+double distance(double x1, double x2, double y1, double y2); 
+double radius(double x1, double x2, double y1, double y2);   
+double circumferences(double r);                             
+double area(double r);                                       
+
+int main() {
+    double x1, x2, y1, y2;
+    
+    cout << "Masukkan koordinat titik pertama (x1 y1): ";
+    cin >> x1 >> y1;
+    cout << "Masukkan koordinat titik kedua (x2 y2): ";
+    cin >> x2 >> y2;
+
+    double jari = radius(x1, x2, y1, y2); 
+
+    cout << "Jarak antara titik tersebut adalah: " << distance(x1, x2, y1, y2) << endl;
+    cout << "Jari-jari lingkaran yang dibentuk adalah: " << jari << endl;
+    cout << "Keliling dari lingkaran yang dibentuk adalah: " << circumferences(jari) << endl;
+    cout << "Luas dari lingkaran yang dibentuk adalah: " << area(jari) << endl;
+
+    return 0;
+}
+
+double distance(double x1, double x2, double y1, double y2) { 
+    double hasil = sqrt(pow((x1 - x2), 2) + pow((y1 - y2), 2));
+    return hasil; 
+}
+
+double radius(double x1, double x2, double y1, double y2) { 
+    double r = distance(x1, x2, y1, y2);
+    return r; 
+}
+
+double circumferences(double r) { 
+    return 2 * PI * r; 
+}
+
+double area(double r) { 
+    return PI * r * r; 
+}
